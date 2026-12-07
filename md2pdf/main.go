@@ -94,7 +94,8 @@ func main() {
 		serveCGI()
 		return
 	}
-	output := flag.String("o", "", "the PDF to write, for a single Markdown file (default: the .md file's name with .pdf)")
+	output := flag.String("o", "",
+		"the PDF to write, for a single Markdown file (default: the .md file's name with .pdf)")
 	page := flag.String("page", "letter", "the page size: "+pageNames)
 	landscape := flag.Bool("landscape", false, "the pages turned sideways, wider than they are tall")
 	size := flag.Float64("size", 11, "the size of the text, in points")
@@ -102,7 +103,8 @@ func main() {
 	language := flag.String("lang", "en-US", "the language of the text, such as en-US, fr-CA or de-DE")
 	showVersion := flag.Bool("version", false, "print the version of md2pdf and of PDFjet, and exit")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "Usage: md2pdf [-o file.pdf] [-page letter|legal|tabloid|a3|a4|a5] [-landscape] [-serif] [-size 11] [-lang en-US] file.md ...\n       md2pdf --version")
+		fmt.Fprintln(os.Stderr,
+			"Usage: md2pdf [-o file.pdf] [-page letter|legal|tabloid|a3|a4|a5] [-landscape] [-serif] [-size 11] [-lang en-US] file.md ...\n       md2pdf --version")
 		flag.PrintDefaults()
 	}
 	flag.Parse()

@@ -32,10 +32,12 @@ func TestReadRows(t *testing.T) {
 		want       [][]string
 	}{
 		{"commas and quotes", "a,\"b, c\",d\n1,\"2\"\"x\",3\n", [][]string{{"a", "b, c", "d"}, {"1", "2\"x", "3"}}},
-		{"semicolons, as Excel writes them in Europe", "Name;Price\nTea;8,50\n", [][]string{{"Name", "Price"}, {"Tea", "8,50"}}},
+		{"semicolons, as Excel writes them in Europe", "Name;Price\nTea;8,50\n",
+			[][]string{{"Name", "Price"}, {"Tea", "8,50"}}},
 		{"tabs", "a\tb\n1\t2\n", [][]string{{"a", "b"}, {"1", "2"}}},
 		{"a byte order mark, CRLF", "\uFEFFa,b\r\n1,2\r\n", [][]string{{"a", "b"}, {"1", "2"}}},
-		{"short rows filled, empty lines left out", "a,b,c\n1\n\n,,\n1,2,3,4\n", [][]string{{"a", "b", "c", ""}, {"1", "", "", ""}, {"1", "2", "3", "4"}}},
+		{"short rows filled, empty lines left out", "a,b,c\n1\n\n,,\n1,2,3,4\n",
+			[][]string{{"a", "b", "c", ""}, {"1", "", "", ""}, {"1", "2", "3", "4"}}},
 		{"a line break in quotes", "a,b\n\"one\ntwo\",2\n", [][]string{{"a", "b"}, {"one\ntwo", "2"}}},
 	}
 	for _, c := range cases {

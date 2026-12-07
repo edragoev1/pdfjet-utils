@@ -54,7 +54,8 @@ func handleWeb(env func(string) string, in io.Reader) cgiform.Answer {
 	case "contact":
 		data, err = vcardOf(contact{first: form.Get("first"), last: form.Get("last"), organization: form.Get("org"),
 			title: form.Get("title"), phone: form.Get("phone"), email: form.Get("email"), website: form.Get("website")})
-		alt = "QR code of the contact card of " + strings.TrimSpace(form.Get("first")+" "+form.Get("last")+" "+form.Get("org"))
+		alt = "QR code of the contact card of " + strings.TrimSpace(
+			form.Get("first")+" "+form.Get("last")+" "+form.Get("org"))
 	case "email":
 		data, err = emailOf(form.Get("address"), form.Get("subject"))
 		alt = "QR code to email " + form.Get("address")

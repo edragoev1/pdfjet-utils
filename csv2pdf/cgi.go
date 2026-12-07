@@ -62,7 +62,8 @@ func handleWeb(env func(string) string, in io.Reader) cgiform.Answer {
 		return formPage.Error(400, "There is no data to make a PDF of: paste your CSV, or choose a .csv file.")
 	}
 	if !utf8.ValidString(text) {
-		return formPage.Error(400, "The data is not UTF-8: save the file as UTF-8 (in Excel, \"CSV UTF-8\") and choose it again.")
+		return formPage.Error(400,
+			"The data is not UTF-8: save the file as UTF-8 (in Excel, \"CSV UTF-8\") and choose it again.")
 	}
 
 	opts := options{size: 9, language: "en-US", header: form.Get("noheader") != "1"}

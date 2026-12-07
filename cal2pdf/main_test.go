@@ -70,7 +70,8 @@ func TestRender(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%+v: %v", opts, err)
 		}
-		pages := bytes.Count(pdf, []byte("/Type /Page\n")) + bytes.Count(pdf, []byte("/Type /Page>>")) + bytes.Count(pdf, []byte("/Type /Page "))
+		pages := bytes.Count(pdf, []byte("/Type /Page\n")) + bytes.Count(pdf, []byte("/Type /Page>>")) +
+			bytes.Count(pdf, []byte("/Type /Page "))
 		want := 12
 		if opts.yearPage {
 			want = 1
@@ -93,12 +94,14 @@ func TestRender(t *testing.T) {
 func post(t *testing.T, fields url.Values) cgiform.Answer {
 	t.Helper()
 	body := fields.Encode()
-	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": "application/x-www-form-urlencoded", "CONTENT_LENGTH": strconv.Itoa(len(body))}
+	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": "application/x-www-form-urlencoded",
+		"CONTENT_LENGTH": strconv.Itoa(len(body))}
 	return handleWeb(func(k string) string { return env[k] }, strings.NewReader(body))
 }
 
 func TestWeb(t *testing.T) {
-	got := post(t, url.Values{"year": {"2027"}, "layout": {"year"}, "page": {"a4"}, "lang": {"de-DE"}, "week": {"monday"}})
+	got := post(t, url.Values{"year": {"2027"}, "layout": {"year"}, "page": {"a4"}, "lang": {"de-DE"}, "week": {
+		"monday"}})
 	if got.Status != 200 || !bytes.HasPrefix(got.Body, []byte("%PDF-")) {
 		t.Fatalf("%d %.200s", got.Status, got.Body)
 	}

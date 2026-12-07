@@ -77,7 +77,8 @@ func main() {
 	sheet := flag.Bool("sheet", false, "a sheet of the same code, not one")
 	size := flag.Float64("size", 0, "the width of a code in inches (default: 4 for one, 1.5 for a sheet)")
 	caption := flag.String("caption", "", "the words under each code")
-	level := flag.String("level", "M", "the error correction: L, M, Q or H, the most, for a code printed small or with a logo over it")
+	level := flag.String("level", "M",
+		"the error correction: L, M, Q or H, the most, for a code printed small or with a logo over it")
 	page := flag.String("page", "letter", "the page size: letter or a4")
 	showVersion := flag.Bool("version", false, "print the version of qr2pdf and of PDFjet, and exit")
 	flag.Usage = func() {
@@ -98,7 +99,8 @@ func main() {
 		fmt.Fprintln(os.Stderr, "qr2pdf: the level is L, M, Q or H")
 		os.Exit(2)
 	}
-	opts := options{data: flag.Arg(0), caption: *caption, sheet: *sheet, size: float32(*size), level: l, page: strings.ToLower(*page)}
+	opts := options{data: flag.Arg(0), caption: *caption, sheet: *sheet, size: float32(*size), level: l,
+		page: strings.ToLower(*page)}
 	pdf, err := render(opts)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "qr2pdf:", err)
@@ -199,7 +201,8 @@ func render(opts options) ([]byte, error) {
 		code.SetLocation(x, y)
 		code.DrawOn(page)
 		if opts.caption != "" {
-			line := pdfjet.NewTextLine(font, fitted(font, captionSize, opts.caption, codeWidth+codeWidth/modules*2*quietModules))
+			line := pdfjet.NewTextLine(font, fitted(font, captionSize, opts.caption,
+				codeWidth+codeWidth/modules*2*quietModules))
 			lineWidth := font.StringWidth(captionSize, line.GetText())
 			line.SetLocation(x+(codeWidth-lineWidth)/2, y+codeWidth+captionSize*1.4)
 			line.DrawOn(page)

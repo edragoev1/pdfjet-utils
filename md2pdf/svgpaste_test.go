@@ -34,7 +34,8 @@ func TestPastedSVGs(t *testing.T) {
 		files      int
 	}{
 		{"# Logo\n\n" + blueSquare + "\n\nAfter.", "![Blue square](svg-1.svg)", 1},
-		{"<?xml version=\"1.0\"?>\n" + strings.Replace(blueSquare, "<title>Blue square</title>", "", 1), "![Image 1](svg-1.svg)", 1},
+		{"<?xml version=\"1.0\"?>\n" + strings.Replace(blueSquare, "<title>Blue square</title>", "", 1),
+			"![Image 1](svg-1.svg)", 1},
 		{`<svg viewBox="0 0 10 10"><circle r="5"/></svg> and after`, "and after", 1},
 		{"```\n" + blueSquare + "\n```", "<title>Blue square</title>", 0},
 		{"<svg viewBox=\"0 0 10 10\">\nno end", "no end", 0},
@@ -88,7 +89,8 @@ func TestWebDrawsPastedSVG(t *testing.T) {
 		t.Errorf("left behind: %v", left)
 	}
 	// Still no other image: one named beside the pasted one is not read
-	got = post(t, direct, url.Values{"markdown": {blueSquare + "\n\n![x](../docs/sample.png)\n\n![y](svg-1.svg/../../x.png)\n"}})
+	got = post(t, direct, url.Values{"markdown": {blueSquare +
+		"\n\n![x](../docs/sample.png)\n\n![y](svg-1.svg/../../x.png)\n"}})
 	if got.Code != http.StatusOK || bytes.Contains(got.Body.Bytes(), []byte("/Subtype /Image")) {
 		t.Errorf("%d, an image read", got.Code)
 	}

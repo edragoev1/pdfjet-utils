@@ -72,7 +72,8 @@ func TestWebPDF(t *testing.T) {
 			!bytes.HasPrefix(got.Body.Bytes(), []byte("%PDF-")) {
 			t.Fatalf("%v: %d %s %.200s", fields["page"], got.Code, got.Header().Get("Content-Type"), got.Body.String())
 		}
-		if cd := got.Header().Get("Content-Disposition"); !strings.HasPrefix(cd, "attachment;") || !strings.Contains(cd, ".pdf") {
+		if cd := got.Header().Get("Content-Disposition"); !strings.HasPrefix(cd, "attachment;") ||
+			!strings.Contains(cd, ".pdf") {
 			t.Errorf("Content-Disposition %q", cd)
 		}
 		if got.Header().Get("Cache-Control") != "no-store" {
@@ -124,7 +125,8 @@ func TestWebRefusals(t *testing.T) {
 		}
 	}
 	// A message is escaped as HTML
-	if got := post(t, direct, url.Values{"markdown": {"x"}, "page": {"<b>"}}); strings.Contains(got.Body.String(), "<b>") {
+	if got := post(t, direct, url.Values{"markdown": {"x"}, "page": {"<b>"}}); strings.Contains(got.Body.String(),
+		"<b>") {
 		t.Error("the page is not escaped")
 	}
 	request := httptest.NewRequest(http.MethodGet, "/md2pdf.cgi", nil)

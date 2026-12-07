@@ -66,7 +66,8 @@ func jpegOf(t *testing.T, w, h, orientation int) []byte {
 	return append(append([]byte{0xFF, 0xD8}, app1...), data[2:]...)
 }
 
-const square = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect x="10" y="10" width="80" height="80" fill="#1f4e8c"/></svg>`
+const square = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">` +
+	`<rect x="10" y="10" width="80" height="80" fill="#1f4e8c"/></svg>`
 
 func TestPictureOf(t *testing.T) {
 	cases := map[string][]byte{
@@ -96,7 +97,8 @@ func TestPictureOf(t *testing.T) {
 // The page sizes of the PDF, in its order
 func pageSizesOf(pdf []byte) []string {
 	var sizes []string
-	for _, m := range regexp.MustCompile(`/MediaBox \[0(?:\.0)? 0(?:\.0)? ([0-9.]+) ([0-9.]+)\]`).FindAllSubmatch(pdf, -1) {
+	for _, m := range regexp.MustCompile(`/MediaBox \[0(?:\.0)? 0(?:\.0)? ([0-9.]+) ([0-9.]+)\]`).
+		FindAllSubmatch(pdf, -1) {
 		w, _ := strconv.ParseFloat(string(m[1]), 64)
 		h, _ := strconv.ParseFloat(string(m[2]), 64)
 		sizes = append(sizes, fmt.Sprintf("%.0fx%.0f", w, h))
@@ -177,7 +179,8 @@ func multipartOf(t *testing.T, fields map[string]string, files map[string][]byte
 
 func postFiles(t *testing.T, contentType string, body []byte) *httptest.ResponseRecorder {
 	t.Helper()
-	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": contentType, "CONTENT_LENGTH": strconv.Itoa(len(body))}
+	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": contentType,
+		"CONTENT_LENGTH": strconv.Itoa(len(body))}
 	var out bytes.Buffer
 	cgiform.Write(&out, handleWeb(func(k string) string { return env[k] }, bytes.NewReader(body)))
 	head, rest, _ := bytes.Cut(out.Bytes(), []byte("\r\n\r\n"))
@@ -240,7 +243,8 @@ func TestWeb(t *testing.T) {
 	if got := postFiles(t, ct, body); got.Code != 413 || !strings.Contains(got.Body.String(), "too many") {
 		t.Errorf("too many: %d", got.Code)
 	}
-	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": ct, "CONTENT_LENGTH": strconv.Itoa(maxRequest + 1)}
+	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": ct, "CONTENT_LENGTH": strconv.Itoa(maxRequest +
+		1)}
 	if a := handleWeb(func(k string) string { return env[k] }, bytes.NewReader(nil)); a.Status != 413 {
 		t.Errorf("too large: %d", a.Status)
 	}

@@ -51,7 +51,8 @@ func handleWeb(env func(string) string, in io.Reader) cgiform.Answer {
 	form, files, err := cgiform.ReadFiles(env, in, maxRequest, "images", maxCount)
 	switch {
 	case errors.As(err, new(cgiform.ErrTooLarge)):
-		return formPage.Error(413, "The images are too large together: Images to PDF takes 20 MB at most. Choose fewer, or smaller ones.")
+		return formPage.Error(413,
+			"The images are too large together: Images to PDF takes 20 MB at most. Choose fewer, or smaller ones.")
 	case errors.As(err, new(cgiform.ErrTooMany)):
 		return formPage.Error(413, fmt.Sprintf("There are too many images: Images to PDF takes %d at most.", maxCount))
 	case err != nil:

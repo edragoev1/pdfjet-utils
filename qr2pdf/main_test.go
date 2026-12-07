@@ -65,7 +65,8 @@ func TestWifiOf(t *testing.T) {
 }
 
 func TestVcardOf(t *testing.T) {
-	got, err := vcardOf(contact{first: "Ana", last: "Ivanova", organization: "PDFjet; Software", phone: "+1 416 555 0100",
+	got, err := vcardOf(contact{first: "Ana", last: "Ivanova", organization: "PDFjet; Software",
+		phone: "+1 416 555 0100",
 		email: "ana@example.com", website: "https://pdfjet.com"})
 	want := "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Ivanova;Ana;;;\r\nFN:Ana Ivanova\r\nORG:PDFjet\\; Software\r\n" +
 		"TEL;TYPE=CELL:+1 416 555 0100\r\nEMAIL:ana@example.com\r\nURL:https://pdfjet.com\r\nEND:VCARD"
@@ -78,7 +79,8 @@ func TestVcardOf(t *testing.T) {
 }
 
 func TestEmailAndPhone(t *testing.T) {
-	if got, _ := emailOf("a@example.com", "Hello there & more"); got != "mailto:a@example.com?subject=Hello%20there%20%26%20more" {
+	if got, _ := emailOf("a@example.com",
+		"Hello there & more"); got != "mailto:a@example.com?subject=Hello%20there%20%26%20more" {
 		t.Errorf("email %q", got)
 	}
 	if _, err := emailOf("not an address", ""); err == nil {
@@ -96,7 +98,8 @@ func TestRender(t *testing.T) {
 	for _, opts := range []options{
 		{data: "https://pdfjet.com", caption: "pdfjet.com", level: errorcorrectionlevel.M, page: "letter"},
 		{data: "https://pdfjet.com", sheet: true, size: 1, level: errorcorrectionlevel.H, page: "a4"},
-		{data: "Привет, мир", caption: strings.Repeat("long words ", 30), level: errorcorrectionlevel.Q, page: "letter"},
+		{data: "Привет, мир", caption: strings.Repeat("long words ", 30), level: errorcorrectionlevel.Q,
+			page: "letter"},
 	} {
 		pdf, err := render(opts)
 		if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF-")) || !bytes.Contains(pdf, []byte("/S /Figure")) {
@@ -121,7 +124,8 @@ func TestRender(t *testing.T) {
 func post(t *testing.T, fields url.Values) (int, string, []byte) {
 	t.Helper()
 	body := fields.Encode()
-	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": "application/x-www-form-urlencoded", "CONTENT_LENGTH": strconv.Itoa(len(body))}
+	env := map[string]string{"REQUEST_METHOD": "POST", "CONTENT_TYPE": "application/x-www-form-urlencoded",
+		"CONTENT_LENGTH": strconv.Itoa(len(body))}
 	a := handleWeb(func(k string) string { return env[k] }, strings.NewReader(body))
 	disposition := ""
 	for _, h := range a.Headers {

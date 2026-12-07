@@ -99,7 +99,8 @@ func main() {
 	page := flag.String("page", "letter", "the page size: "+pageNames)
 	portrait := flag.Bool("portrait", false, "upright pages; a table is on pages turned sideways unless this is given")
 	delimiter := flag.String("d", "", "the delimiter, such as , or ; or tab (default: the one of the header line)")
-	noHeader := flag.Bool("no-header", false, "the first row is data, not the header: the columns are named Column 1, 2...")
+	noHeader := flag.Bool("no-header", false,
+		"the first row is data, not the header: the columns are named Column 1, 2...")
 	size := flag.Float64("size", 9, "the size of the text, in points")
 	columnList := flag.String("columns", "", "the columns drawn, counted from 1, such as 1,3,5 (default: all)")
 	showVersion := flag.Bool("version", false, "print the version of csv2pdf and of PDFjet, and exit")

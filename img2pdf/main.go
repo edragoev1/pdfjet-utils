@@ -124,7 +124,8 @@ func main() {
 		}
 	}
 	title := strings.TrimSuffix(filepath.Base(pdfPath), filepath.Ext(pdfPath))
-	pdf, err := render(pictures, title, options{page: strings.ToLower(*page), margin: float32(*margin), language: *language})
+	pdf, err := render(pictures, title, options{page: strings.ToLower(*page), margin: float32(*margin),
+		language: *language})
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "img2pdf:", err)
 		os.Exit(1)
@@ -156,7 +157,8 @@ func pictureOf(name string, data []byte) (picture, error) {
 		p.kind = "svg"
 	case len(data) > 12 && string(data[4:8]) == "ftyp" &&
 		strings.Contains("heic heix hevc heim heis mif1 msf1 avif", string(data[8:12])):
-		return p, fmt.Errorf("%s is a HEIC or AVIF photo, as an iPhone takes them, which is not supported: save it as JPEG (on an iPhone: Settings, Camera, Formats, Most Compatible)", name)
+		return p, fmt.Errorf(
+			"%s is a HEIC or AVIF photo, as an iPhone takes them, which is not supported: save it as JPEG (on an iPhone: Settings, Camera, Formats, Most Compatible)", name)
 	case len(data) > 12 && string(data[:4]) == "RIFF" && string(data[8:12]) == "WEBP":
 		return p, fmt.Errorf("%s is a WebP image, which is not supported: save it as JPEG or PNG", name)
 	case bytes.HasPrefix(data, []byte("GIF8")):
