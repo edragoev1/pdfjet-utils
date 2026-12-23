@@ -18,6 +18,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/edragoev1/pdfjet-utils/internal/pdftest"
 	"github.com/edragoev1/pdfjet/v9/src/errorcorrectionlevel"
 )
 
@@ -102,7 +103,7 @@ func TestRender(t *testing.T) {
 			page: "letter"},
 	} {
 		pdf, err := render(opts)
-		if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF-")) || !bytes.Contains(pdf, []byte("/S /Figure")) {
+		if err != nil || !bytes.HasPrefix(pdf, []byte("%PDF-")) || !strings.Contains(pdftest.Text(pdf), "/S /Figure") {
 			t.Errorf("%+v: %v", opts.size, err)
 		}
 	}

@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/edragoev1/pdfjet-utils/internal/cgiform"
+	"github.com/edragoev1/pdfjet-utils/internal/pdftest"
 )
 
 func TestWeeks(t *testing.T) {
@@ -76,7 +77,7 @@ func TestRender(t *testing.T) {
 		if opts.yearPage {
 			want = 1
 		}
-		if pages != want || !bytes.Contains(pdf, []byte("/S /Table")) {
+		if pages != want || !strings.Contains(pdftest.Text(pdf), "/S /Table") {
 			t.Errorf("%+v: %d pages", opts, pages)
 		}
 	}

@@ -22,6 +22,7 @@ import (
 	"testing"
 
 	"github.com/edragoev1/pdfjet-utils/internal/cgiform"
+	"github.com/edragoev1/pdfjet-utils/internal/pdftest"
 	pdfjet "github.com/edragoev1/pdfjet/v9/src"
 	"github.com/edragoev1/pdfjet/v9/src/letter"
 )
@@ -76,7 +77,7 @@ func TestRenderIsATaggedTable(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{"%PDF-", "/S /Table", "/S /TH", "/S /TD"} {
-		if !bytes.Contains(pdf, []byte(want)) {
+		if !strings.Contains(pdftest.Text(pdf), want) {
 			t.Errorf("no %s", want)
 		}
 	}

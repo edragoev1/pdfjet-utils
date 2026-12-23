@@ -17,6 +17,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/edragoev1/pdfjet-utils/internal/pdftest"
 	"github.com/edragoev1/pdfjet/v9/src/pagesize"
 )
 
@@ -78,7 +79,7 @@ func TestWebDrawsPastedSVG(t *testing.T) {
 		t.Fatalf("%d %.300s", got.Code, got.Body.String())
 	}
 	pdf := got.Body.Bytes()
-	if !bytes.Contains(pdf, []byte(blueSquareAlt)) {
+	if !strings.Contains(pdftest.Text(pdf), blueSquareAlt) {
 		t.Error("the SVG's title is not its text")
 	}
 	// The square in its blue, #1f4e8c
@@ -120,7 +121,7 @@ func TestConvertDrawsPastedSVGAndImages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Contains(pdf, []byte("/Subtype /Image")) || !bytes.Contains(pdf, []byte(blueSquareAlt)) {
+	if !bytes.Contains(pdf, []byte("/Subtype /Image")) || !strings.Contains(pdftest.Text(pdf), blueSquareAlt) {
 		t.Error("the PNG and the SVG are not both drawn")
 	}
 	if left, _ := filepath.Glob(filepath.Join(dir, ".md2pdf-svg-*")); len(left) > 0 {

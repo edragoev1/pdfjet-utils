@@ -26,6 +26,7 @@ import (
 	"testing"
 
 	"github.com/edragoev1/pdfjet-utils/internal/cgiform"
+	"github.com/edragoev1/pdfjet-utils/internal/pdftest"
 )
 
 // pngOf returns a PNG of w by h pixels.
@@ -123,7 +124,7 @@ func TestRender(t *testing.T) {
 		t.Errorf("pages %s", got)
 	}
 	for _, want := range []string{"pdfaid:part>3", "pdfuaid:part>1", "/S /Figure"} {
-		if !bytes.Contains(pdf, []byte(want)) {
+		if !strings.Contains(pdftest.Text(pdf), want) {
 			t.Errorf("no %s", want)
 		}
 	}
